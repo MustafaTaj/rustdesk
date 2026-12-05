@@ -2551,7 +2551,12 @@ impl<T: InvokeUiSession> Remote<T> {
                 Some(message::Union::MessageBox(msgbox)) => {
                     let mut link = msgbox.link;
                     if let Some(v) = config::HELPER_URL.get(&link as &str) {
-                        link = v.to_string();
+                        link = match link.as_str() {
+                            "rustdesk docs home" => "https://viewer.dalseen.sa/help",
+                            "rustdesk docs x11-required" => "https://viewer.dalseen.sa/help/linux",
+                            _ => v,
+                        }
+                        .to_string();
                     } else {
                         log::warn!("Message box ignore link {} for security", &link);
                         link = "".to_string();

@@ -1,0 +1,31 @@
+# DAL Viewer website URL tracker
+
+The product website will be built in this directory. All routes below are implemented locally. Deployment to viewer.dalseen.sa is pending.
+
+## Product website routes
+
+The homepage at https://viewer.dalseen.sa/ is also built locally. Downloads and changelog show honest empty states until release files and verified release notes are supplied.
+
+| URL | Purpose | App entry points | Status |
+| --- | --- | --- | --- |
+| https://viewer.dalseen.sa/download | Product downloads | Desktop download card, mobile update banner, legacy download card | Built locally; not deployed |
+| https://viewer.dalseen.sa/changelog | Release notes | Desktop update card | Built locally; not deployed |
+| https://viewer.dalseen.sa/help | Help index | Remote message-box documentation link | Built locally; not deployed |
+| https://viewer.dalseen.sa/help/mac | macOS permission instructions | Desktop permission cards, legacy permission help | Built locally; not deployed |
+| https://viewer.dalseen.sa/help/linux | Linux / X11 and Wayland troubleshooting | Desktop help cards, native connection errors, legacy help, remote message-box help | Built locally; not deployed |
+| https://viewer.dalseen.sa/help/login | Linux login-screen troubleshooting | Desktop help cards, native connection errors | Built locally; not deployed |
+| https://viewer.dalseen.sa/help/keyboard | Wayland keyboard troubleshooting | Remote-session keyboard help | Built locally; not deployed |
+
+## Existing corporate website destinations
+
+These are app destinations on the corporate website, not pages to build here.
+
+| URL | Purpose |
+| --- | --- |
+| https://platform.dalseen.sa/ar/about | About / Website links; visible domain: dalseen.sa |
+| https://platform.dalseen.sa/ar/ | Powered by DAL Viewer footer |
+| https://platform.dalseen.sa/ar/legal#privacy | Privacy Statement and installer privacy links |
+
+## Removed links
+
+The public-server setup hint and its Pricing / server setup links were removed from the current desktop and legacy interfaces. No replacement page is needed.
