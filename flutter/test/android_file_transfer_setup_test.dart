@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_hbb/common.dart';
-import 'package:flutter_hbb/generated_bridge.dart';
-import 'package:flutter_hbb/mobile/widgets/android_file_transfer_setup.dart';
-import 'package:flutter_hbb/models/model.dart';
-import 'package:flutter_hbb/models/platform_model.dart';
-import 'package:flutter_hbb/models/server_model.dart';
+import 'package:dalviewer/common.dart';
+import 'package:dalviewer/generated_bridge.dart';
+import 'package:dalviewer/mobile/widgets/android_file_transfer_setup.dart';
+import 'package:dalviewer/models/model.dart';
+import 'package:dalviewer/models/platform_model.dart';
+import 'package:dalviewer/models/server_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Binding extends Fake implements RustdeskImpl {

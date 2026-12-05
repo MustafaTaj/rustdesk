@@ -1,6 +1,6 @@
-import 'package:flutter_hbb/desktop/pages/desktop_setting_page.dart';
-import 'package:flutter_hbb/generated_bridge.dart';
-import 'package:flutter_hbb/models/platform_model.dart';
+import 'package:dalviewer/desktop/pages/desktop_setting_page.dart';
+import 'package:dalviewer/generated_bridge.dart';
+import 'package:dalviewer/models/platform_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Binding extends Fake implements RustdeskImpl {

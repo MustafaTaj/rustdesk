@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_hbb/common/widgets/keyboard_shortcuts/recording_dialog.dart';
-import 'package:flutter_hbb/common/widgets/keyboard_shortcuts/shortcut_constants.dart';
-import 'package:flutter_hbb/generated_bridge.dart';
-import 'package:flutter_hbb/models/platform_model.dart';
+import 'package:dalviewer/common/widgets/keyboard_shortcuts/recording_dialog.dart';
+import 'package:dalviewer/common/widgets/keyboard_shortcuts/shortcut_constants.dart';
+import 'package:dalviewer/generated_bridge.dart';
+import 'package:dalviewer/models/platform_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Binding extends Fake implements RustdeskImpl {

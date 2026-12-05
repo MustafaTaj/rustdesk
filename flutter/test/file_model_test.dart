@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter_hbb/generated_bridge.dart';
-import 'package:flutter_hbb/models/file_model.dart';
-import 'package:flutter_hbb/models/model.dart';
-import 'package:flutter_hbb/models/platform_model.dart';
+import 'package:dalviewer/generated_bridge.dart';
+import 'package:dalviewer/models/file_model.dart';
+import 'package:dalviewer/models/model.dart';
+import 'package:dalviewer/models/platform_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:uuid/uuid.dart';
 

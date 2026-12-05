@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_hbb/common.dart';
-import 'package:flutter_hbb/main.dart';
+import 'package:dalviewer/common.dart';
+import 'package:dalviewer/main.dart';
 import 'package:get/get.dart';
 
 class RefreshWrapper extends StatefulWidget {

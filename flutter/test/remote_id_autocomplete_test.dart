@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_hbb/common.dart';
-import 'package:flutter_hbb/common/widgets/peers_view.dart';
-import 'package:flutter_hbb/consts.dart';
-import 'package:flutter_hbb/desktop/pages/connection_page.dart';
-import 'package:flutter_hbb/generated_bridge.dart';
-import 'package:flutter_hbb/models/peer_model.dart';
-import 'package:flutter_hbb/models/platform_model.dart';
+import 'package:dalviewer/common.dart';
+import 'package:dalviewer/common/widgets/peers_view.dart';
+import 'package:dalviewer/consts.dart';
+import 'package:dalviewer/desktop/pages/connection_page.dart';
+import 'package:dalviewer/generated_bridge.dart';
+import 'package:dalviewer/models/peer_model.dart';
+import 'package:dalviewer/models/platform_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 

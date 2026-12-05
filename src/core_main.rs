@@ -342,7 +342,7 @@ pub fn core_main() -> Option<CoreMainAction> {
             } else if args[0] == "--install-remote-printer" {
                 #[cfg(windows)]
                 if crate::platform::is_win_10_or_greater() {
-                    match remote_printer::install_update_printer(&crate::get_app_name()) {
+                    match remote_printer::install_update_printer(&crate::common::get_app_executable_name()) {
                         Ok(_) => {
                             log::info!("Remote printer installed/updated successfully");
                         }
@@ -357,7 +357,7 @@ pub fn core_main() -> Option<CoreMainAction> {
             } else if args[0] == "--uninstall-remote-printer" {
                 #[cfg(windows)]
                 if crate::platform::is_win_10_or_greater() {
-                    remote_printer::uninstall_printer(&crate::get_app_name());
+                    remote_printer::uninstall_printer(&crate::common::get_app_executable_name());
                     log::info!("Remote printer uninstalled");
                 }
                 return None;
@@ -400,7 +400,7 @@ pub fn core_main() -> Option<CoreMainAction> {
                 hbb_common::allow_err!(crate::platform::check_autostart_config());
                 std::process::Command::new("pkill")
                     .arg("-f")
-                    .arg(&format!("{} --tray", crate::get_app_name().to_lowercase()))
+                    .arg(&format!("{} --tray", crate::common::get_app_executable_name().to_lowercase()))
                     .status()
                     .ok();
                 hbb_common::allow_err!(crate::run_me(vec!["--tray"]));
@@ -806,7 +806,7 @@ fn core_main_invoke_new_connection(mut args: std::env::Args) -> Option<Vec<Strin
     let mut uni_links = Default::default();
     if let Some(authority) = authority {
         if let Some(mut id) = id {
-            let app_name = crate::get_app_name();
+            let app_name = crate::common::get_app_executable_name();
             let ext = format!(".{}", app_name.to_lowercase());
             if id.ends_with(&ext) {
                 id = id.replace(&ext, "");

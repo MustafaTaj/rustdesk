@@ -1236,6 +1236,15 @@ pub fn get_app_name() -> String {
     hbb_common::config::APP_NAME.read().unwrap().clone()
 }
 
+pub fn get_app_executable_name() -> String {
+    let name = get_app_name();
+    if name == "DAL Viewer" {
+        "dalviewer".to_owned()
+    } else {
+        name
+    }
+}
+
 #[inline]
 pub fn is_rustdesk() -> bool {
     hbb_common::config::APP_NAME.read().unwrap().eq("RustDesk")
@@ -1243,11 +1252,14 @@ pub fn is_rustdesk() -> bool {
 
 #[inline]
 pub fn get_uri_prefix() -> String {
-    format!("{}://", get_app_name().to_lowercase())
+    format!("{}://", get_app_executable_name().to_lowercase())
 }
 
 #[cfg(target_os = "macos")]
 pub fn get_full_name() -> String {
+    if get_app_name() == "DAL Viewer" {
+        return "sa.dalseen.viewer".to_owned();
+    }
     format!(
         "{}.{}",
         hbb_common::config::ORG.read().unwrap(),
@@ -2517,6 +2529,7 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 
 pub fn load_custom_client() {
     *config::APP_NAME.write().unwrap() = "DAL Viewer".to_owned();
+    *config::ORG.write().unwrap() = "sa.dalseen".to_owned();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());

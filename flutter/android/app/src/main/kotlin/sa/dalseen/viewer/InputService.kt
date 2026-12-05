@@ -1,4 +1,4 @@
-package com.carriez.flutter_hbb
+package sa.dalseen.viewer
 
 /**
  * Handle remote input and dispatch android gesture

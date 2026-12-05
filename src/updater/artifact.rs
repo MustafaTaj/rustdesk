@@ -108,7 +108,7 @@ pub(super) fn verified_update_artifact_from_release_page_url(
     let display_version = display_version_from_release_id(&release_id)?;
     let expected_artifact_url_prefix =
         format!("https://github.com/rustdesk/rustdesk/releases/download/{release_id}/");
-    let metadata_url = format!("{expected_artifact_url_prefix}rustdesk-update.json");
+    let metadata_url = format!("{expected_artifact_url_prefix}dalviewer-update.json");
     let signature_url = format!("{metadata_url}.sig");
     let metadata_bytes = fetch_update_sidecar_bytes(&metadata_url)?;
     let signature_bytes = fetch_update_sidecar_bytes(&signature_url)?;

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=DAL Viewer
+NoDisplay=true
+MimeType=x-scheme-handler/dalviewer;
+TryExec=dalviewer
+Exec=dalviewer %u
+Icon=dalviewer
+Terminal=false
+Type=Application
+StartupNotify=false
+StartupWMClass=dalviewer

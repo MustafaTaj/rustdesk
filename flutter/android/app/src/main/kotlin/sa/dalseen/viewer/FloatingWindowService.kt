@@ -1,4 +1,4 @@
-package com.carriez.flutter_hbb
+package sa.dalseen.viewer
 
 import android.annotation.SuppressLint
 import android.app.PendingIntent

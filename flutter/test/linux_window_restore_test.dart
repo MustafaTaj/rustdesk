@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_hbb/common.dart';
-import 'package:flutter_hbb/consts.dart';
-import 'package:flutter_hbb/desktop/widgets/tabbar_widget.dart';
-import 'package:flutter_hbb/models/state_model.dart';
+import 'package:dalviewer/common.dart';
+import 'package:dalviewer/consts.dart';
+import 'package:dalviewer/desktop/widgets/tabbar_widget.dart';
+import 'package:dalviewer/models/state_model.dart';
 import 'package:flutter_test/flutter_test.dart' hide isLinux;
 import 'package:window_manager/window_manager.dart';
 

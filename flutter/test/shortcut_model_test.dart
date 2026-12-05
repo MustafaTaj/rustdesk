@@ -5,17 +5,17 @@ import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_hbb/common.dart' show SessionID;
-import 'package:flutter_hbb/common/widgets/keyboard_shortcuts/shortcut_constants.dart';
-import 'package:flutter_hbb/common/widgets/toolbar.dart';
-import 'package:flutter_hbb/generated_bridge.dart';
-import 'package:flutter_hbb/consts.dart';
-import 'package:flutter_hbb/models/chat_model.dart';
-import 'package:flutter_hbb/models/input_model.dart';
-import 'package:flutter_hbb/models/local_flutter_shortcuts.dart';
-import 'package:flutter_hbb/models/model.dart';
-import 'package:flutter_hbb/models/platform_model.dart';
-import 'package:flutter_hbb/models/shortcut_model.dart';
+import 'package:dalviewer/common.dart' show SessionID;
+import 'package:dalviewer/common/widgets/keyboard_shortcuts/shortcut_constants.dart';
+import 'package:dalviewer/common/widgets/toolbar.dart';
+import 'package:dalviewer/generated_bridge.dart';
+import 'package:dalviewer/consts.dart';
+import 'package:dalviewer/models/chat_model.dart';
+import 'package:dalviewer/models/input_model.dart';
+import 'package:dalviewer/models/local_flutter_shortcuts.dart';
+import 'package:dalviewer/models/model.dart';
+import 'package:dalviewer/models/platform_model.dart';
+import 'package:dalviewer/models/shortcut_model.dart';
 import 'package:uuid/uuid.dart';
 
 class _ChatBinding extends Fake implements RustdeskImpl {
