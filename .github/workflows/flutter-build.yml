@@ -1234,6 +1234,9 @@ jobs:
 
       - name: Codesign app and create signed dmg
         if: env.MACOS_P12_BASE64 != null && env.UPLOAD_ARTIFACT == 'true'
+        env:
+          MACOS_CODESIGN_IDENTITY: ${{ secrets.MACOS_CODESIGN_IDENTITY }}
+          MACOS_P12_PASSWORD: ${{ secrets.MACOS_P12_PASSWORD }}
         run: |
           # Patch create-dmg to give more attempts to unmount image
           CREATE_DMG="$(command -v create-dmg)"
@@ -1241,13 +1244,12 @@ jobs:
           sed -i -e 's/MAXIMUM_UNMOUNTING_ATTEMPTS=3/MAXIMUM_UNMOUNTING_ATTEMPTS=7/' "$CREATE_DMG"
           # Unlock keychain
           security default-keychain -s rustdesk.keychain
-          security unlock-keychain -p ${{ secrets.MACOS_P12_PASSWORD }} rustdesk.keychain
+          security unlock-keychain -p "$MACOS_P12_PASSWORD" rustdesk.keychain
           # start sign the dalviewer.app and dmg
           rm -rf *.dmg || true
-          # the identity secret carries its own shell quoting, so expand it inline like the dmg codesign below
           bash ./.github/scripts/sign-macos-app.sh \
             "./flutter/build/macos/Build/Products/Release/DAL Viewer.app" \
-            ${{ secrets.MACOS_CODESIGN_IDENTITY }} \
+            "$MACOS_CODESIGN_IDENTITY" \
             ./flutter/macos/Runner/Release.entitlements
           if [ "$PUBLISH_UPDATE_METADATA" = "true" ]; then
             reported_version="$("./flutter/build/macos/Build/Products/Release/DAL Viewer.app/Contents/MacOS/DAL Viewer" --version)"
@@ -1257,7 +1259,7 @@ jobs:
             fi
           fi
           create-dmg --icon "DAL Viewer.app" 200 190 --hide-extension "DAL Viewer.app" --window-size 800 400 --app-drop-link 600 185 dalviewer-${{ env.VERSION }}.dmg "./flutter/build/macos/Build/Products/Release/DAL Viewer.app"
-          codesign --force --options runtime -s ${{ secrets.MACOS_CODESIGN_IDENTITY }} --deep --strict dalviewer-${{ env.VERSION }}.dmg -vvv
+          codesign --force --options runtime -s "$MACOS_CODESIGN_IDENTITY" --deep --strict dalviewer-${{ env.VERSION }}.dmg -vvv
           # notarize the dalviewer-${{ env.VERSION }}.dmg
           rcodesign notary-submit --api-key-path ${{ github.workspace }}/rustdesk.json  --staple dalviewer-${{ env.VERSION }}.dmg
 
