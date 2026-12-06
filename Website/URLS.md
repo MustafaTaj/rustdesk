@@ -29,3 +29,7 @@ These are app destinations on the corporate website, not pages to build here.
 ## Removed links
 
 The public-server setup hint and its Pricing / server setup links were removed from the current desktop and legacy interfaces. No replacement page is needed.
+
+## Arabic routes
+
+The product routes above now serve Arabic by default. English equivalents live under `/en` (homepage: `/en/`). Existing `/ar` routes remain Arabic aliases. Language links preserve the current page; `/404.html` is Arabic and `/en/404.html` is English. These routes are built locally and are not deployed.

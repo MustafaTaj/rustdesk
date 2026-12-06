@@ -1,6 +1,6 @@
 # DAL Viewer website
 
-A standalone static website for `viewer.dalseen.sa`. Source and output stay within `Website/`; the desktop app does not need to build it. No package install, external fonts, analytics, or server application is required. A small optional JavaScript file powers the homepage screenshot selector; page content and navigation work without it.
+A standalone static website for `viewer.dalseen.sa`. Source and output stay within `Website/`; the desktop app does not need to build it. No package install, external font service, analytics, or server application is required. The website works without JavaScript.
 
 ## Build and preview
 
@@ -13,7 +13,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory Website/dist
 
 Open http://127.0.0.1:4173. Stop the preview with Ctrl+C.
 
-`build.py` contains the shared template, page content, and route definitions. `assets/style.css` contains the responsive styles and motion. `assets/site.js` switches between the two actual app captures. Animations respect reduced-motion preferences; decorative scroll reveals progressively enhance supported browsers. The logo is a local copy of the app's DAL logo. Generated `dist/` files are ignored by Git.
+`build.py` contains the shared template, page content, and route definitions. `assets/style.css` contains the responsive styles and motion. The homepage uses short CSS entrance animations for the introduction, home screenshot, setup steps, and help section. Animations are disabled for reduced-motion preferences; no content depends on animation to become visible. The logo is a local copy of the app's DAL logo. Generated `dist/` files are ignored by Git.
 
 ## Pages
 
@@ -46,6 +46,20 @@ The site was built and its internal links and local assets were checked. Represe
 
 ## Product screenshots
 
-`assets/app-display.png` and `assets/app-settings.png` are actual captures of the local DAL Viewer macOS debug build. They show Display and General preferences, with no live access ID or password included. The homepage labels the captures and lets visitors switch between them. Refresh these captures when the app interface changes.
+`assets/app-display.png` and `assets/app-settings.png` are edited 1611 × 976 captures of the current local DAL Viewer macOS debug build, showing the new sidebar and card-based Display and General settings. No session access credentials are shown. The image editing tool removed the Codex cursor, glow, and purple AI control badge. The hero uses a fresh capture of the home screen; the app settings showcase has been removed. Refresh these captures when the app interface changes.
 
-The hero uses `assets/app-home.png`, captured from the local app Home screen. The image-editing tool obscured the access ID and password; the caption explicitly identifies the redaction. Settings and Display captures remain in the secondary interactive showcase.
+## Product positioning
+
+DAL Viewer is a product of DAL SEEN for DAL SEEN customers who need technical support. Website copy describes customer support sessions and directs customers to the DAL SEEN support team for installation and connection instructions.
+
+## Arabic
+
+Arabic is the default at `/` and all unprefixed routes, including help articles and the 404 page. English pages live under `/en/`. Existing `/ar/` links remain available as aliases with canonical links to the default routes. The language switcher keeps the current page. Arabic uses right-to-left layout, localized image descriptions and screenshot captions, while app screenshots retain their original UI language. `ar.json` contains translations; `arabic.py` renders them from the shared page markup and rejects missing translations during the build. Both languages are included in the sitemap and alternate-language links. Modern Web Guidance informed RTL spacing and typography.
+
+The hero image `assets/app-home-current.png` comes from a fresh local build of the current source, showing Devices, connection controls, This device, and Recent sessions. The image editing tool hid private device details for website use; the unedited capture is not included in the website.
+
+Arabic pages use the locally bundled Tajawal font in regular, medium, and bold weights (`assets/fonts/Tajawal-*.ttf`), distributed under the SIL Open Font License in `assets/fonts/OFL-Tajawal.txt`.
+
+Screenshot cleanup used the built-in imagegen tool with this prompt: remove only the purple AI control badge in the upper-left corner, fill with the surrounding title-bar background, and preserve the app interface and privacy redactions. Cleaned assets: `app-home-current.png`, `app-display.png`, `app-settings.png`, and the older `app-home.png`.
+
+The homepage uses direct product descriptions and setup instructions, with a straight home screenshot, short entrance animations, and no app settings section, decorative badges, orbital lines, slogans, or update promotion. Modern Web Guidance informed the heading sizes and readable line wrapping.
