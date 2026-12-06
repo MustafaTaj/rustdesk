@@ -834,5 +834,17 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Enable Unicode input", "Unicode-bevitel engedélyezése"),
         ("unicode-input-tip", "Az olyan eszközök által küldött Unicode-szöveg rögzítése, mint a KeePassXC Auto-Type. Az 1. bemeneti forrást igényli."),
         ("Remote terminal access requires an active desktop session", "A terminál távoli eléréséhez aktív asztali munkamenet szükséges"),
+        ("Your devices", ""),
+        ("Your workspace, within reach.", ""),
+        ("This device", ""),
+        ("Your device ID", ""),
+        ("Access settings", ""),
+        ("Devices", ""),
+        ("Contacts", ""),
+        ("Appearance", ""),
+        ("Session preferences", ""),
+        ("Make DAL Viewer work your way.", ""),
+        ("Show", ""),
+        ("Hide", ""),
     ].iter().cloned().collect();
 }

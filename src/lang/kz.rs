@@ -834,5 +834,17 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Enable Unicode input", "Unicode енгізуін қосу"),
         ("unicode-input-tip", "KeePassXC Auto-Type сияқты құралдар жіберген Unicode мәтінін қабылдау. Енгізу көзі 1 қажет."),
         ("Remote terminal access requires an active desktop session", "Терминалға қашықтан қол жеткізу үшін белсенді жұмыс үстелі сеансы қажет"),
+        ("Your devices", ""),
+        ("Your workspace, within reach.", ""),
+        ("This device", ""),
+        ("Your device ID", ""),
+        ("Access settings", ""),
+        ("Devices", ""),
+        ("Contacts", ""),
+        ("Appearance", ""),
+        ("Session preferences", ""),
+        ("Make DAL Viewer work your way.", ""),
+        ("Show", ""),
+        ("Hide", ""),
     ].iter().cloned().collect();
 }

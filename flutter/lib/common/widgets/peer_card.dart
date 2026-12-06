@@ -15,6 +15,7 @@ import '../../models/peer_model.dart';
 import '../../models/platform_model.dart';
 import '../../desktop/widgets/material_mod_popup_menu.dart' as mod_menu;
 import '../../desktop/widgets/popup_menu.dart';
+import '../../desktop/widgets/dal_workspace.dart';
 import 'dart:math' as math;
 
 typedef PopupMenuEntryBuilder = Future<List<mod_menu.PopupMenuEntry<String>>>
@@ -96,6 +97,9 @@ class _PeerCardState extends State<_PeerCard>
 
   Widget _buildLandscape() {
     final peer = super.widget.peer;
+    if (DalWorkspaceTheme.isActive(context) && peerCardUiType.value == PeerUiType.grid) {
+      return _buildWorkspaceCard(peer);
+    }
     var deco = Rx<BoxDecoration?>(
       BoxDecoration(
         border: Border.all(color: Colors.transparent, width: _borderWidth),
@@ -127,6 +131,71 @@ class _PeerCardState extends State<_PeerCard>
           child: Obx(() => peerCardUiType.value == PeerUiType.grid
               ? _buildPeerCard(context, peer, deco)
               : _buildPeerTile(context, peer, deco))),
+    );
+  }
+
+  Widget _buildWorkspaceCard(Peer peer) {
+    final model = Provider.of<PeerTabModel>(context);
+    final theme = Theme.of(context);
+    final title = peer.alias.isNotEmpty ? peer.alias
+        : peer.hostname.isNotEmpty ? peer.hostname : formatID(peer.id);
+    hideUsernameOnCard ??=
+        bind.mainGetBuildinOption(key: kHideUsernameOnCard) == 'Y';
+    final name = hideUsernameOnCard == true ? peer.hostname
+        : '${peer.username}${peer.username.isNotEmpty && peer.hostname.isNotEmpty ? '@' : ''}${peer.hostname}';
+    final details = [name, peer.platform, if (_showNote(peer)) peer.note, ...peer.tags].join(' · ');
+    return Tooltip(message: details,
+      child: GestureDetector(
+        onSecondaryTapDown: (event) {
+          _menuPos = RelativeRect.fromLTRB(event.globalPosition.dx, event.globalPosition.dy,
+              event.globalPosition.dx, event.globalPosition.dy);
+          _showPeerMenu(peer.id);
+        },
+        child: gestureDetector(child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(color: theme.colorScheme.surface,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: model.isPeerSelected(peer.id)
+                ? theme.colorScheme.primary : theme.dividerColor)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Icon(Icons.computer_outlined, size: 23, color: theme.colorScheme.primary),
+              const SizedBox(width: 9),
+              Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14))),
+              if (_shouldBuildPasswordIcon(peer))
+                const Icon(Icons.key, size: 12),
+              checkBoxOrActionMoreLandscape(peer, isTile: false),
+            ]),
+            const SizedBox(height: 5),
+            Text('${peer.platform} · ${formatID(peer.id)}', maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 11, color: theme.colorScheme.onSurface.withOpacity(0.6))),
+            if (name.isNotEmpty)
+              Text(name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 11)),
+            if (_showNote(peer))
+              Text(peer.note, maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 11)),
+            if (peer.tags.isNotEmpty)
+              Text('${translate('Tags')}: ${peer.tags.join(', ')}',
+                maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 11)),
+            const Spacer(),
+            Row(children: [
+              getOnline(5, peer.online),
+              Expanded(child: Text(translate(peer.online ? 'Online' : 'Offline'),
+                overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11))),
+              if (!model.multiSelectionMode)
+                SizedBox(height: 28, child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(minimumSize: Size.zero,
+                    padding: const EdgeInsets.symmetric(horizontal: 10), textStyle: const TextStyle(fontSize: 11)),
+                  onPressed: () => widget.connect(context, peer.id),
+                  child: Text(translate('Connect')),
+                )),
+            ]),
+          ]),
+        )),
+      ),
     );
   }
 

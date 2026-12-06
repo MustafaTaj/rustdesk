@@ -39,28 +39,31 @@ class _OutgoingClient extends Fake implements RustdeskImpl {
 }
 
 void main() {
-  testWidgets('refreshing recent peers keeps the remote ID caret',
-      (tester) async {
-    isTest = true;
-    platformFFI.setBindingForTesting(_OutgoingClient());
-    await initGlobalFFI();
-    await tester.pumpWidget(MaterialApp(
-      theme: MyTheme.lightTheme,
-      home: ChangeNotifierProvider.value(
-        value: gFFI.peerTabModel,
-        child: const Scaffold(body: ConnectionPage()),
-      ),
-    ));
-    final field = find.descendant(
-        of: find.byType(RawAutocomplete<Peer>),
-        matching: find.byType(TextField));
-    await tester.showKeyboard(field);
-    await tester.pumpAndSettle();
-    await tester.enterText(field, 'lhb');
-    await platformFFI.tryHandle({'name': LoadEvent.recent, 'peers': '[]'});
-    await tester.pumpAndSettle();
+  for (final modern in [false, true]) {
+    testWidgets(
+        'refreshing recent peers keeps the remote ID caret (modern: $modern)',
+        (tester) async {
+      isTest = true;
+      platformFFI.setBindingForTesting(_OutgoingClient());
+      await initGlobalFFI();
+      await tester.pumpWidget(MaterialApp(
+        theme: MyTheme.lightTheme,
+        home: ChangeNotifierProvider.value(
+          value: gFFI.peerTabModel,
+          child: Scaffold(body: ConnectionPage(modern: modern)),
+        ),
+      ));
+      final field = find.descendant(
+          of: find.byType(RawAutocomplete<Peer>),
+          matching: find.byType(TextField));
+      await tester.showKeyboard(field);
+      await tester.pumpAndSettle();
+      await tester.enterText(field, 'lhb');
+      await platformFFI.tryHandle({'name': LoadEvent.recent, 'peers': '[]'});
+      await tester.pumpAndSettle();
 
-    expect(tester.widget<TextField>(field).controller!.selection,
-        const TextSelection.collapsed(offset: 3));
-  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+      expect(tester.widget<TextField>(field).controller!.selection,
+          const TextSelection.collapsed(offset: 3));
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+  }
 }

@@ -24,6 +24,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:window_size/window_size.dart' as window_size;
 import '../widgets/button.dart';
+import '../widgets/dal_workspace.dart';
+import '../widgets/dal_access_panel.dart';
 
 class DesktopHomePage extends StatefulWidget {
   const DesktopHomePage({Key? key}) : super(key: key);
@@ -59,6 +61,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   Widget build(BuildContext context) {
     super.build(context);
     final isIncomingOnly = bind.isIncomingOnly();
+    if (DalWorkspaceTheme.isActive(context)) {
+      return _buildBlock(child: _buildWorkspace(context));
+    }
     return _buildBlock(
         child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,6 +73,49 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         if (!isIncomingOnly) Expanded(child: buildRightPane(context)),
       ],
     ));
+  }
+
+  Widget _buildWorkspace(BuildContext context) {
+    final sharing = ChangeNotifierProvider.value(
+      value: gFFI.serverModel,
+      child: Consumer<ServerModel>(builder: (context, model, _) => SingleChildScrollView(
+        child: DalAccessPanel(id: model.serverId, password: model.serverPasswd,
+          hostname: Platform.localHostname,
+          passwordAvailable: model.approveMode != 'click' && model.verificationMethod != kUsePermanentPassword,
+          onRefresh: () => bind.mainUpdateTemporaryPassword(),
+          onChangePassword: bind.isDisableSettings() ? null
+              : () => DesktopSettingPage.switch2page(SettingsTabKey.safety),
+          notices: const [],
+        ),
+      )),
+    );
+    return LayoutBuilder(builder: (context, constraints) {
+      final wide = constraints.maxWidth >= 820;
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (!bind.isOutgoingOnly()) buildPresetPasswordWarning(),
+        ConstrainedBox(constraints: const BoxConstraints(maxHeight: 220),
+          child: SingleChildScrollView(
+            child: Obx(() => buildHelpCards(stateGlobal.updateUrl.value)))),
+        Expanded(child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: Column(children: [
+              if (!wide && !bind.isOutgoingOnly())
+                Padding(padding: const EdgeInsets.only(bottom: 16),
+                  child: DalPanel(padding: EdgeInsets.zero,
+                    child: ExpansionTile(title: Text(translate('Your Desktop')),
+                      leading: const Icon(Icons.desktop_mac_outlined),
+                      children: [ConstrainedBox(constraints: const BoxConstraints(maxHeight: 280), child: sharing)]))),
+              const Expanded(child: ConnectionPage(modern: true)),
+            ])),
+            if (wide && !bind.isOutgoingOnly()) ...[
+              const SizedBox(width: 20),
+              Padding(padding: const EdgeInsets.only(top: 60), child: SizedBox(width: 280, child: sharing)),
+            ],
+          ]),
+        )),
+      ]);
+    });
   }
 
   Widget _buildBlock({required Widget child}) {
@@ -442,7 +490,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     if (!bind.isCustomClient() &&
         updateUrl.isNotEmpty &&
         !isCardClosed &&
-        bind.mainUriPrefixSync().contains('rustdesk')) {
+        (bind.mainUriPrefixSync().contains('rustdesk') ||
+            bind.mainUriPrefixSync() == 'dalviewer://')) {
       final isToUpdate = (isWindows || isMacOS) && bind.mainIsInstalled();
       String btnText = isToUpdate ? 'Update' : 'Download';
       GestureTapCallback onPressed = () async {
@@ -496,19 +545,19 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           launchUrl(Uri.parse(
               'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture'));
           watchIsCanScreenRecording = true;
-        }, help: 'Help', link: translate("doc_mac_permission"));
+        }, help: 'Help', link: 'https://viewer.dalseen.sa/help/mac');
       } else if (!isOutgoingOnly && !bind.mainIsProcessTrusted(prompt: false)) {
         return buildInstallCard("Permissions", "config_acc", "Configure",
             () async {
           bind.mainIsProcessTrusted(prompt: true);
           watchIsProcessTrust = true;
-        }, help: 'Help', link: translate("doc_mac_permission"));
+        }, help: 'Help', link: 'https://viewer.dalseen.sa/help/mac');
       } else if (!bind.mainIsCanInputMonitoring(prompt: false)) {
         return buildInstallCard("Permissions", "config_input", "Configure",
             () async {
           bind.mainIsCanInputMonitoring(prompt: true);
           watchIsInputMonitoring = true;
-        }, help: 'Help', link: translate("doc_mac_permission"));
+        }, help: 'Help', link: 'https://viewer.dalseen.sa/help/mac');
       } else if (!isOutgoingOnly &&
           !svcStopped.value &&
           bind.mainIsInstalled() &&
@@ -622,7 +671,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       children: [
         Container(
           margin: EdgeInsets.fromLTRB(
-              0, marginTop, 0, bind.isIncomingOnly() ? marginTop : 0),
+              0, DalWorkspaceTheme.isActive(context) ? 0 : marginTop,
+              0, bind.isIncomingOnly() ? marginTop : 0),
           child: Container(
               decoration: BoxDecoration(
                   gradient: LinearGradient(

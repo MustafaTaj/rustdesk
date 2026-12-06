@@ -20,6 +20,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../utils/multi_window_manager.dart';
+import 'dal_workspace.dart';
 
 const double _kTabBarHeight = kDesktopRemoteTabBarHeight;
 const double _kIconSize = 18;
@@ -986,7 +987,7 @@ class _ListView extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         shrinkWrap: true,
         physics: const BouncingScrollPhysics(),
-        children: isHideSingleItem()
+        children: isHideSingleItem() && !DalWorkspaceTheme.isActive(context)
             ? List.empty()
             : state.value.tabs.asMap().entries.map((e) {
                 final index = e.key;

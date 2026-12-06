@@ -14,6 +14,10 @@ import 'package:window_manager/window_manager.dart';
 import 'package:dalviewer/models/peer_model.dart';
 
 import '../../common.dart';
+import '../widgets/dal_workspace.dart';
+import '../widgets/dal_recent_sessions.dart';
+import '../../common/widgets/peer_card.dart';
+import '../../models/peer_tab_model.dart';
 import '../../common/formatter/id_formatter.dart';
 import '../../common/widgets/peer_tab_page.dart';
 import '../../common/widgets/autocomplete.dart';
@@ -143,7 +147,8 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
 
 /// Connection page for connecting to a remote peer.
 class ConnectionPage extends StatefulWidget {
-  const ConnectionPage({Key? key}) : super(key: key);
+  final bool modern;
+  const ConnectionPage({Key? key, this.modern = false}) : super(key: key);
 
   @override
   State<ConnectionPage> createState() => _ConnectionPageState();
@@ -174,6 +179,7 @@ class _ConnectionPageState extends State<ConnectionPage>
   void initState() {
     super.initState();
     _allPeersLoader.init(setState);
+    if (widget.modern) bind.mainLoadRecentPeers();
     _idFocusNode.addListener(onFocusChanged);
     if (_idController.text.isEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -258,6 +264,25 @@ class _ConnectionPageState extends State<ConnectionPage>
   @override
   Widget build(BuildContext context) {
     final isOutgoingOnly = bind.isOutgoingOnly();
+    if (widget.modern) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        getConnectionPageTitle(context, false).marginOnly(bottom: 15),
+        _buildQuickConnect(context),
+        const SizedBox(height: 20),
+        Expanded(child: LayoutBuilder(builder: (context, constraints) => Column(children: [
+          Expanded(child: DalPanel(padding: const EdgeInsets.all(12), child: PeerTabPage())),
+          const SizedBox(height: 16),
+          SizedBox(height: min(210.0, constraints.maxHeight * 0.42),
+            child: AnimatedBuilder(animation: gFFI.recentPeersModel,
+              builder: (context, _) => DalRecentSessions(
+                peers: gFFI.recentPeersModel.peers,
+                onReconnect: (peer) => connectInPeerTab(context, peer, PeerTabIndex.recent),
+              ),
+            )),
+        ]))),
+        if (!isOutgoingOnly) OnlineStatusWidget(),
+      ]);
+    }
     return Column(
       children: [
         Expanded(
@@ -277,6 +302,81 @@ class _ConnectionPageState extends State<ConnectionPage>
         if (!isOutgoingOnly) OnlineStatusWidget()
       ],
     );
+  }
+
+  Widget _buildQuickConnect(BuildContext context) {
+    return Row(children: [
+      Expanded(child: RawAutocomplete<Peer>(
+        focusNode: _idFocusNode,
+        textEditingController: _idEditingController,
+        optionsBuilder: (value) {
+          final query = value.text.replaceAll(' ', '').toLowerCase();
+          if (query.isEmpty) return const Iterable<Peer>.empty();
+          final peers = _allPeersLoader.peers.where((peer) =>
+              [peer.id, peer.username, peer.hostname, peer.alias]
+                  .any((text) => text.toLowerCase().contains(query))).toList();
+          _allPeersLoader.queryOnlines(peers);
+          return peers;
+        },
+        fieldViewBuilder: (context, controller, focus, onSubmitted) {
+          updateTextAndPreserveSelection(controller, _idController.text);
+          return TextField(
+            controller: controller, focusNode: focus,
+            autocorrect: false, enableSuggestions: false,
+            selectAllOnFocus: false,
+            inputFormatters: [IDTextInputFormatter()],
+            decoration: InputDecoration(
+              hintText: translate('Enter Remote ID'),
+              prefixIcon: const Icon(Icons.desktop_windows_outlined, size: 19),
+            ),
+            onChanged: (value) => _idController.id = value,
+            onSubmitted: (_) => onConnect(),
+          ).workaroundFreezeLinuxMint();
+        },
+        onSelected: (peer) => setState(() {
+          _idController.id = peer.id;
+          FocusScope.of(context).unfocus();
+        }),
+        optionsViewBuilder: (context, onSelected, options) => Align(
+          alignment: Alignment.topLeft,
+          child: Material(elevation: 8, borderRadius: BorderRadius.circular(10),
+            clipBehavior: Clip.antiAlias,
+            child: SizedBox(width: 340,
+              child: ConstrainedBox(constraints: const BoxConstraints(maxHeight: 220),
+                child: ListView(shrinkWrap: true, padding: EdgeInsets.zero,
+                  children: options.map((peer) => AutocompletePeerTile(
+                    peer: peer, onSelect: () => onSelected(peer))).toList())))),
+        ),
+      )),
+      const SizedBox(width: 10),
+      ElevatedButton(onPressed: () => onConnect(), child: Text(translate('Connect'))),
+      const SizedBox(width: 4),
+      PopupMenuButton<String>(
+        tooltip: translate('More'), icon: const Icon(Icons.more_horiz),
+        onSelected: (value) {
+          final approval = value.startsWith('approval:');
+          final action = value.replaceFirst('approval:', '');
+          connect(context, _idController.id,
+            loginMethod: approval ? 'request-approval' : '',
+            isFileTransfer: action == 'file', isViewCamera: action == 'camera',
+            isTerminal: action == 'terminal', isTcpTunneling: action == 'tcp');
+        },
+        itemBuilder: (context) => [
+          for (final action in const {
+            'file': 'Transfer file', 'camera': 'View camera',
+            'terminal': 'Terminal', 'tcp': 'TCP tunneling',
+          }.entries)
+            PopupMenuItem(value: action.key, child: Text(translate(action.value))),
+          const PopupMenuDivider(),
+          for (final action in const {
+            'connect': 'Connect', 'file': 'Transfer file', 'camera': 'View camera',
+            'terminal': 'Terminal', 'tcp': 'TCP tunneling',
+          }.entries)
+            PopupMenuItem(value: 'approval:${action.key}',
+              child: Text('${translate('Request approval')} · ${translate(action.value)}')),
+        ],
+      ),
+    ]);
   }
 
   /// Callback for the connect button.
@@ -423,6 +523,7 @@ class _ConnectionPageState extends State<ConnectionPage>
                               contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 15, vertical: 13)),
                           controller: fieldTextEditingController,
+                          selectAllOnFocus: isDesktop ? false : null,
                           inputFormatters: [IDTextInputFormatter()],
                           onChanged: (v) {
                             _idController.id = v;

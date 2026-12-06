@@ -4,6 +4,7 @@ import 'package:dalviewer/consts.dart';
 import 'package:dalviewer/desktop/pages/desktop_home_page.dart';
 import 'package:dalviewer/desktop/pages/desktop_setting_page.dart';
 import 'package:dalviewer/desktop/widgets/tabbar_widget.dart';
+import 'package:dalviewer/desktop/widgets/dal_desktop_shell.dart';
 import 'package:dalviewer/models/platform_model.dart';
 import 'package:dalviewer/models/state_model.dart';
 import 'package:get/get.dart';
@@ -106,13 +107,16 @@ class _DesktopTabPageState extends State<DesktopTabPage> {
                 ),
               ),
             )));
+    final workspace = !isWeb && !bind.isIncomingOnly()
+        ? DalDesktopShell(controller: tabController, child: tabWidget)
+        : tabWidget;
     return isMacOS || kUseCompatibleUiMode
-        ? tabWidget
+        ? workspace
         : Obx(
             () => DragToResizeArea(
               resizeEdgeSize: stateGlobal.resizeEdgeSize.value,
               enableResizeEdges: windowManagerEnableResizeEdges,
-              child: tabWidget,
+              child: workspace,
             ),
           );
   }

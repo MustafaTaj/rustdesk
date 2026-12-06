@@ -26,6 +26,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../common/widgets/dialog.dart';
+import '../widgets/dal_workspace.dart';
 import '../../common/widgets/login.dart';
 
 const double _kTabWidth = 200;
@@ -276,6 +277,22 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    if (DalWorkspaceTheme.isActive(context)) {
+      return Scaffold(body: Column(children: [
+        DalPageHeader(title: translate('Settings'), subtitle: translate('Make DAL Viewer work your way.')),
+        Expanded(child: _buildBlock(children: [
+          SizedBox(width: 160, child: _listView(tabs: _settingTabs())),
+          const VerticalDivider(width: 1),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Obx(() => Padding(padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+              child: Text(translate(_settingTabs().firstWhere((tab) => tab.key == selectedTab.value).label),
+                style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700)))),
+            Expanded(child: PageView(controller: controller,
+              physics: const NeverScrollableScrollPhysics(), children: _children())),
+          ])),
+        ])),
+      ]));
+    }
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
       body: _buildBlock(
@@ -355,6 +372,24 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
   Widget _listItem({required _TabInfo tab}) {
     return Obx(() {
       bool selected = tab.key == selectedTab.value;
+      if (DalWorkspaceTheme.isActive(context)) {
+        final accent = Theme.of(context).colorScheme.primary;
+        return Padding(padding: const EdgeInsets.fromLTRB(10, 3, 10, 3),
+          child: Material(color: selected ? accent.withOpacity(0.13) : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+            child: ListTile(dense: true, contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+              leading: Icon(tab.unselected, size: 19, color: selected ? accent : null),
+              minLeadingWidth: 20,
+              title: Text(translate(tab.label), overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 13, color: selected ? accent : null,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400)),
+              onTap: () {
+                controller.jumpToPage(DesktopSettingPage.tabKeys.indexOf(tab.key));
+                selectedTab.value = tab.key;
+              },
+            ),
+          ));
+      }
       return SizedBox(
         width: _kTabWidth,
         height: _kTabHeight,
@@ -415,9 +450,22 @@ class _GeneralState extends State<_General> {
     return ListView(
       controller: scrollController,
       children: [
+        if (DalWorkspaceTheme.isActive(context)) ...[
+          theme(),
+          _Card(title: 'Session preferences', children: [
+            if (!bind.isIncomingOnly())
+              _OptionCheckBox(context, 'Confirm before closing multiple tabs', kOptionEnableConfirmClosingTabs, isServer: false),
+            if (!bind.isIncomingOnly())
+              _OptionCheckBox(context, 'Open connection in new tab', kOptionOpenNewConnInTabs, isServer: false),
+            if (!bind.isCustomClient())
+              _OptionCheckBox(context, 'Check for software update on startup', kOptionEnableCheckUpdate, isServer: false),
+          ]),
+        ],
         if (!isWeb) service(),
-        theme(),
-        _Card(title: 'Language', children: [language()]),
+        if (!DalWorkspaceTheme.isActive(context)) ...[
+          theme(),
+          _Card(title: 'Language', children: [language()]),
+        ],
         if (!isWeb) hwcodec(),
         if (!isWeb) audio(context),
         if (!isWeb) record(context),
@@ -474,6 +522,19 @@ class _GeneralState extends State<_General> {
     }
 
     final isOptFixed = isOptionFixed(kCommConfKeyTheme);
+    if (DalWorkspaceTheme.isActive(context)) {
+      return _Card(title: 'Appearance', children: [
+        Padding(padding: const EdgeInsets.only(left: 15, bottom: 8),
+          child: DalThemePicker(selected: MyTheme.getThemeModePreference(),
+            onChanged: isOptFixed ? null : (mode) => onChanged(mode.toShortString()),
+            labels: [translate('Light'), translate('Dark'), translate('Follow System')],
+          )),
+        const Divider(height: 28),
+        Padding(padding: const EdgeInsets.only(left: 15), child: Row(children: [
+          Expanded(child: Text(translate('Language'))), Flexible(child: language()),
+        ])),
+      ]);
+    }
     return _Card(title: 'Theme', children: [
       _Radio<String>(context,
           value: 'light',
@@ -535,7 +596,7 @@ class _GeneralState extends State<_General> {
           isServer: false,
           trailing: const InfoTooltipIcon(tipKey: 'unicode-input-tip'),
         ),
-      if (!isWeb && !incomingOnly)
+      if (!isWeb && !incomingOnly && !DalWorkspaceTheme.isActive(context))
         _OptionCheckBox(context, 'Confirm before closing multiple tabs',
             kOptionEnableConfirmClosingTabs,
             isServer: false),
@@ -553,7 +614,7 @@ class _GeneralState extends State<_General> {
         _OptionCheckBox(context, 'Adaptive bitrate', kOptionEnableAbr),
       if (!isWeb) wallpaper(),
       if (!isWeb && !incomingOnly) ...[
-        _OptionCheckBox(
+        if (!DalWorkspaceTheme.isActive(context)) _OptionCheckBox(
           context,
           'Open connection in new tab',
           kOptionOpenNewConnInTabs,
@@ -601,7 +662,7 @@ class _GeneralState extends State<_General> {
             ),
           ),
       ],
-      if (!isWeb && !bind.isCustomClient())
+      if (!isWeb && !bind.isCustomClient() && !DalWorkspaceTheme.isActive(context))
         _OptionCheckBox(
           context,
           'Check for software update on startup',
@@ -1891,7 +1952,8 @@ class _NetworkState extends State<_Network> with AutomaticKeepAliveClientMixin {
             );
 
       return ListTile(
-        leading: Icon(icon, color: _accentColor),
+        leading: Icon(icon, color: DalWorkspaceTheme.isActive(context)
+            ? Theme.of(context).colorScheme.primary : _accentColor),
         title: titleWidget,
         enabled: !locked,
         onTap: onTap,
@@ -2689,7 +2751,7 @@ class _AboutState extends State<_About> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Copyright © ${DateTime.now().toString().substring(0, 4)} Purslane Tech Pte. Ltd.\n$license',
+                            'Copyright © ${DateTime.now().toString().substring(0, 4)} DAL SEEN Information Technology\n$license',
                             style: const TextStyle(color: Colors.white),
                           ),
                           Text(
@@ -2721,6 +2783,25 @@ Widget _Card(
     {required String title,
     required List<Widget> children,
     List<Widget>? title_suffix}) {
+  return Builder(builder: (context) {
+    if (DalWorkspaceTheme.isActive(context)) {
+      return Padding(padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+        child: Align(alignment: Alignment.topLeft,
+          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760),
+            child: DalPanel(padding: const EdgeInsets.fromLTRB(4, 16, 4, 14),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                  child: Row(children: [
+                    Expanded(child: Text(translate(title), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600))),
+                    ...?title_suffix,
+                  ])),
+                ...children.map((child) => Padding(padding: const EdgeInsets.only(top: 4, right: 15), child: child)),
+              ]),
+            ),
+          ),
+        ),
+      );
+    }
   return Row(
     children: [
       Flexible(
@@ -2751,6 +2832,7 @@ Widget _Card(
       ),
     ],
   );
+  });
 }
 
 // ignore: non_constant_identifier_names
@@ -2797,6 +2879,20 @@ Widget _OptionCheckBox(
   if (fakeValue != null) {
     ref.value = fakeValue;
     enabled = false;
+  }
+
+  if (DalWorkspaceTheme.isActive(context)) {
+    return Obx(() => Padding(padding: const EdgeInsets.only(left: 16),
+      child: Row(children: [
+        if (ref.value && checkedIcon != null) checkedIcon,
+        Expanded(child: Text(translate(label), style: TextStyle(fontSize: 13,
+          color: disabledTextColor(context, enabled)))),
+        if (trailing != null) trailing,
+        const SizedBox(width: 12),
+        Switch(value: ref.value, activeColor: Theme.of(context).colorScheme.primary,
+          onChanged: enabled && !isOptFixed ? onChanged : null),
+      ]),
+    ));
   }
 
   return GestureDetector(
