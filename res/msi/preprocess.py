@@ -277,7 +277,7 @@ def replace_app_name_in_langs(app_name):
         with open(file_path, "r", encoding="utf-8") as f:
             lines = f.readlines()
         for i, line in enumerate(lines):
-            lines[i] = line.replace("RustDesk", app_name)
+            lines[i] = line.replace("RustDesk", "DAL Viewer" if app_name == "dalviewer" else app_name)
         with open(file_path, "w", encoding="utf-8") as f:
             f.writelines(lines)
 
