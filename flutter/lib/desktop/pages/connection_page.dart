@@ -323,7 +323,6 @@ class _ConnectionPageState extends State<ConnectionPage>
           return TextField(
             controller: controller, focusNode: focus,
             autocorrect: false, enableSuggestions: false,
-            selectAllOnFocus: false,
             inputFormatters: [IDTextInputFormatter()],
             decoration: InputDecoration(
               hintText: translate('Enter Remote ID'),
@@ -523,7 +522,6 @@ class _ConnectionPageState extends State<ConnectionPage>
                               contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 15, vertical: 13)),
                           controller: fieldTextEditingController,
-                          selectAllOnFocus: isDesktop ? false : null,
                           inputFormatters: [IDTextInputFormatter()],
                           onChanged: (v) {
                             _idController.id = v;

@@ -182,6 +182,8 @@ sed -i 's/inputFormatters: inputFormatters,/inputFormatters: inputFormatters,\
 # Flutter 3.44 then applies the focus selection policy even while the field stays focused.
 sed -i 's/controller: fieldTextEditingController,/controller: fieldTextEditingController,\
                           selectAllOnFocus: isDesktop ? false : null,/' "$CONNECTION_PAGE"
+sed -i 's/controller: controller, focusNode: focus,/controller: controller, focusNode: focus,\
+            selectAllOnFocus: false,/' "$CONNECTION_PAGE"
 
 # Fail loudly if any expected substitution did not produce the complete state.
 if ! is_complete_patch_state; then
