@@ -18,7 +18,7 @@ AppDir:
     id: sa.dalseen.viewer
     name: dalviewer
     icon: dalviewer
-    version: 1.5.4
+    version: 1.0.0
     exec: usr/share/dalviewer/dalviewer
     exec_args: $@
   apt:

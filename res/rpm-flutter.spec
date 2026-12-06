@@ -1,5 +1,5 @@
 Name:       dalviewer
-Version:    1.5.4
+Version:    1.0.0
 Release:    0
 Summary:    RPM package
 License:    GPL-3.0
