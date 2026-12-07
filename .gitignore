@@ -69,3 +69,7 @@ flutter/*.sh
 !flutter/assets/logo_light.png
 !flutter/assets/logo_dark.png
 !flutter/assets/dal-logo.svg
+
+# Website-hosted app installers
+!/Website/assets/downloads/*
+/Website/assets/downloads/*.part

@@ -37,3 +37,55 @@
 @keyframes enter-page{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:no-preference){.product-shot{animation:header-float 4.8s .8s ease-in-out}}
 @keyframes header-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.download-card .download-hint{font-size:.875rem;margin-block:12px 18px}.download-options{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.download-options summary{cursor:pointer;font-size:.875rem;font-weight:600;padding-block:6px}.download-options summary:focus-visible{outline:3px solid #cf8b20;outline-offset:5px}.download-options ul{padding-inline-start:20px;font-size:.875rem;overflow-wrap:anywhere}.download-options li{margin-block:12px}
+
+.download-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.download-picker .download-card{padding:32px;border-radius:16px;box-shadow:0 4px 18px #123d3605;min-width:0}
+.download-card-heading{display:flex;align-items:center;gap:16px}
+.download-picker .platform-icon{width:56px;height:56px;flex-shrink:0;border:1px solid #d6e9df;border-radius:14px}
+.download-picker h2{margin:0;font-size:1.65rem;letter-spacing:-.025em}
+.download-picker .download-hint{margin-block:20px 24px;min-height:3.3em;font-size:.95rem;max-width:44ch}
+.download-actions{display:flex;gap:12px;flex-wrap:wrap}
+.download-choice{flex:1 1 180px;min-width:0}
+.download-picker .button{margin:0;min-height:52px;padding:14px 16px;border-radius:8px;text-align:center;line-height:1.5}
+.download-format{display:block;font-size:.75rem;color:var(--muted);text-align:center;margin-top:10px}
+.download-picker .download-options{margin-top:26px;padding-top:14px}
+.download-picker .download-options summary{color:var(--muted);font-size:.85rem;min-height:44px;align-content:center}
+.download-picker .download-options summary:hover{color:var(--green)}
+.download-picker .download-options ul{list-style:none;padding:0;margin-block:8px 0}
+.download-picker .download-options li{margin:0;border-top:1px solid var(--line)}
+.download-picker .download-options a{display:block;padding-block:12px;text-decoration:none;line-height:1.6}
+.download-picker .download-options a:hover{text-decoration:underline}
+@media(max-width:700px){.download-picker{grid-template-columns:1fr;gap:16px}.download-picker .download-card{padding:24px}.download-picker .download-hint{min-height:0}.download-choice{flex-basis:100%}}
+
+.recommended-download{display:flex;align-items:center;justify-content:space-between;gap:28px;max-width:880px;padding:26px 28px;background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--green);border-radius:12px;margin-bottom:12px;box-shadow:0 6px 24px #123d3605}
+.recommended-download[hidden],.recommended-download [hidden]{display:none}
+.recommendation-copy{flex:1;min-width:0}
+.recommended-download .eyebrow{font-size:.7rem;letter-spacing:.07em}
+.recommended-download h2{font-size:1.5rem;line-height:1.4;margin-block:8px 6px;letter-spacing:-.025em}
+.recommended-download p{color:var(--muted);font-size:.9rem;line-height:1.6}
+.recommendation-action{flex:0 0 250px;text-align:center}
+.recommended-download .button{width:100%;min-height:48px;border-radius:7px;padding:11px 18px;font-size:.95rem}
+.recommended-download .quiet{font-size:.75rem;margin-top:8px}
+.recommended-download .quiet:empty{display:none}
+.chip-choice{display:flex;flex-direction:column;align-items:stretch;text-align:start;gap:5px;margin-bottom:12px;font-size:.8rem}
+.chip-choice select{font:inherit;color:var(--ink);background:#fff;border:1px solid #afc5bb;border-radius:6px;padding:8px;max-width:100%;min-height:44px}
+.chip-choice select:focus-visible{outline:3px solid #cf8b20;outline-offset:3px}
+.all-downloads>summary{cursor:pointer;padding-block:18px;font-weight:600;color:var(--muted)}
+.all-downloads>summary:focus-visible{outline:3px solid #cf8b20;outline-offset:3px}
+.all-downloads .download-picker{margin-top:16px}
+@media(max-width:700px){.recommended-download{align-items:stretch;flex-direction:column;gap:20px;padding:24px}.recommendation-action{flex:auto}.recommended-download h2{font-size:1.35rem}}
+
+.download-page{padding-bottom:28px}
+.download-page .page-heading{padding-block:30px 22px}
+.download-page .page-heading h1{font-size:clamp(2rem,1.4rem + 1.5vw,2.7rem);margin-block:10px 12px;line-height:1.3}
+.download-page .page-heading .lead{font-size:1rem;max-width:70ch;line-height:1.7}
+.download-page .recommended-download{max-width:none;margin-bottom:4px}
+.download-page .all-downloads>summary{padding-block:12px;font-size:.875rem}
+.download-page>.section{padding-block:26px 0;margin-top:12px;border-top:1px solid var(--line)}
+.download-page>.section h2{font-size:1.4rem}
+.download-page .two-col{margin-top:18px;gap:28px}
+.download-page .two-col h3{font-size:1rem}
+.download-page .two-col p{font-size:.875rem;margin-block:6px}
+@media(max-width:700px){.download-page .page-heading{padding-block:24px 18px}.download-page .two-col{gap:18px}.download-page>.section{padding-top:20px}}

@@ -4,7 +4,7 @@ The product website will be built in this directory. All routes below are implem
 
 ## Product website routes
 
-The homepage at https://viewer.dalseen.sa/ is also built locally. Downloads and changelog show honest empty states until release files and verified release notes are supplied.
+The homepage at https://viewer.dalseen.sa/ is also built locally. Downloads serve the nightly installers from the website’s own `/assets/downloads/` directory. The changelog remains empty until verified release notes are supplied.
 
 | URL | Purpose | App entry points | Status |
 | --- | --- | --- | --- |

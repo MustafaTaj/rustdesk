@@ -14,7 +14,7 @@ def translate(text):
     if text.endswith(' · DAL Viewer'):
         return translate(text.removesuffix(' · DAL Viewer')) + ' · DAL Viewer'
     if text.startswith('Download '):
-        return text.replace('Download ', 'تنزيل ', 1)
+        return text.replace('Download ', 'تحميل ', 1)
     if text in UNCHANGED or not any(c.isalpha() for c in text):
         return text
     raise ValueError(f'Missing Arabic translation: {text!r}')

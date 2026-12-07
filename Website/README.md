@@ -21,7 +21,7 @@ See [URLS.md](URLS.md) for routes and their app entry points. The site includes 
 
 ## Release content
 
-No public installer URLs or verified release notes were supplied, so none are invented. Downloads show availability explicitly. Add actual published installers to `releases.json`, then rebuild. Each entry uses these fields:
+Downloads serve local copies of the 1.0.0 nightly installers from `/assets/downloads/`, with common installers shown first: Windows EXE, Apple silicon and Intel Mac DMGs, Ubuntu / Debian DEB, and the universal Android APK. Other architectures and package formats are available under native “More download options” disclosures, without JavaScript. Modern Web Guidance informed this simpler download flow. All 26 installers were downloaded from the upstream nightly release and verified against its published SHA-256 digests. The files total about 821 MiB and are copied into `dist/assets/downloads/` by the build. Deploy that directory with the site so customers download directly from the website. When updating builds, replace the local files and update `releases.json`, then rebuild. Release notes remain unpublished until verified notes are supplied. Each entry uses these fields:
 
 ```json
 {
@@ -63,3 +63,5 @@ Arabic pages use the locally bundled Tajawal font in regular, medium, and bold w
 Screenshot cleanup used the built-in imagegen tool with this prompt: remove only the purple AI control badge in the upper-left corner, fill with the surrounding title-bar background, and preserve the app interface and privacy redactions. Cleaned assets: `app-home-current.png`, `app-display.png`, `app-settings.png`, and the older `app-home.png`.
 
 The homepage uses direct product descriptions and setup instructions, with a straight home screenshot, short entrance animations, and no app settings section, decorative badges, orbital lines, slogans, or update promotion. Modern Web Guidance informed the heading sizes and readable line wrapping.
+
+The downloads page detects the browser platform locally and presents one primary download. Client Hints select architecture when available; Macs without chip information show an explicit chip selector. iOS has no installer and gets an availability message. Unknown devices and browsers without JavaScript retain the full list. Other installers are collapsed below a successful recommendation. CSS and download-script URLs include content hashes to refresh cached assets.

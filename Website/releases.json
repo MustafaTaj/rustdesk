@@ -1,1 +1,158 @@
-[]
+[
+  {
+    "platform": "Windows",
+    "version": "1.0.0 (nightly)",
+    "architecture": "aarch64 · exe",
+    "url": "/assets/downloads/dalviewer-1.0.0-aarch64.exe"
+  },
+  {
+    "platform": "Windows",
+    "version": "1.0.0 (nightly)",
+    "architecture": "aarch64 · msi",
+    "url": "/assets/downloads/dalviewer-1.0.0-aarch64.msi"
+  },
+  {
+    "platform": "Windows",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86 · exe / Sciter",
+    "url": "/assets/downloads/dalviewer-1.0.0-x86-sciter.exe"
+  },
+  {
+    "platform": "Windows",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · exe",
+    "url": "/assets/downloads/dalviewer-1.0.0-x86_64.exe"
+  },
+  {
+    "platform": "Windows",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · msi",
+    "url": "/assets/downloads/dalviewer-1.0.0-x86_64.msi"
+  },
+  {
+    "platform": "macOS",
+    "version": "1.0.0 (nightly)",
+    "architecture": "aarch64 · dmg",
+    "url": "/assets/downloads/dalviewer-1.0.0-aarch64.dmg"
+  },
+  {
+    "platform": "macOS",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · dmg",
+    "url": "/assets/downloads/dalviewer-1.0.0-x86_64.dmg"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · Arch Linux",
+    "url": "/assets/downloads/dalviewer-1.0.0-0-x86_64.pkg.tar.zst"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "aarch64 · openSUSE RPM",
+    "url": "/assets/downloads/dalviewer-1.0.0-0.aarch64-suse.rpm"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "aarch64 · rpm",
+    "url": "/assets/downloads/dalviewer-1.0.0-0.aarch64.rpm"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · openSUSE RPM",
+    "url": "/assets/downloads/dalviewer-1.0.0-0.x86_64-suse.rpm"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · rpm",
+    "url": "/assets/downloads/dalviewer-1.0.0-0.x86_64.rpm"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "aarch64 · AppImage",
+    "url": "/assets/downloads/dalviewer-1.0.0-aarch64.AppImage"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "aarch64 · deb",
+    "url": "/assets/downloads/dalviewer-1.0.0-aarch64.deb"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "aarch64 · flatpak",
+    "url": "/assets/downloads/dalviewer-1.0.0-aarch64.flatpak"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "armv7 · deb / Sciter",
+    "url": "/assets/downloads/dalviewer-1.0.0-armv7-sciter.deb"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "riscv64 · deb",
+    "url": "/assets/downloads/dalviewer-1.0.0-riscv64.deb"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · deb / Sciter",
+    "url": "/assets/downloads/dalviewer-1.0.0-x86_64-sciter.deb"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · flatpak / Sciter",
+    "url": "/assets/downloads/dalviewer-1.0.0-x86_64-sciter.flatpak"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · AppImage",
+    "url": "/assets/downloads/dalviewer-1.0.0-x86_64.AppImage"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · deb",
+    "url": "/assets/downloads/dalviewer-1.0.0-x86_64.deb"
+  },
+  {
+    "platform": "Linux",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · flatpak",
+    "url": "/assets/downloads/dalviewer-1.0.0-x86_64.flatpak"
+  },
+  {
+    "platform": "Android",
+    "version": "1.0.0 (nightly)",
+    "architecture": "aarch64 · apk",
+    "url": "/assets/downloads/dalviewer-1.0.0-aarch64-signed.apk"
+  },
+  {
+    "platform": "Android",
+    "version": "1.0.0 (nightly)",
+    "architecture": "armv7 · apk",
+    "url": "/assets/downloads/dalviewer-1.0.0-armv7-signed.apk"
+  },
+  {
+    "platform": "Android",
+    "version": "1.0.0 (nightly)",
+    "architecture": "universal · apk",
+    "url": "/assets/downloads/dalviewer-1.0.0-universal-signed.apk"
+  },
+  {
+    "platform": "Android",
+    "version": "1.0.0 (nightly)",
+    "architecture": "x86_64 · apk",
+    "url": "/assets/downloads/dalviewer-1.0.0-x86_64-signed.apk"
+  }
+]
